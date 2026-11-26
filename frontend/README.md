@@ -14,8 +14,23 @@ npm start
 
 Abra: `http://localhost:4200`
 
-## Arquivos importantes
+## Estrutura
 
-- `src/app/models/produto.ts` — formato dos dados
-- `src/app/services/produto.service.ts` — chamadas HTTP
-- `src/app/app.ts` / `app.html` — formulário + tabela (CRUD na mesma tela)
+```
+src/app/
+├── interfaces/          → formatos dos dados (Produto)
+├── services/            → chamadas HTTP para a API
+├── components/
+│   ├── produto-lista/   → listar e excluir
+│   └── produto-form/    → criar e editar
+├── app.routes.ts        → rotas
+└── app.*                → layout (menu + router-outlet)
+```
+
+## Rotas
+
+| URL                    | Tela              |
+|------------------------|-------------------|
+| `/produtos`            | Lista             |
+| `/produtos/novo`       | Formulário criar  |
+| `/produtos/editar/:id` | Formulário editar |

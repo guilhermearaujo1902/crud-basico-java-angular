@@ -1,0 +1,44 @@
+<section class="card">
+  <div class="cabecalho">
+    <h2>Lista de produtos</h2>
+    <a routerLink="/produtos/novo" class="btn-novo">Novo produto</a>
+  </div>
+
+  @if (mensagem) {
+    <p class="mensagem">{{ mensagem }}</p>
+  }
+
+  @if (produtos.length === 0) {
+    <p>Nenhum produto cadastrado ainda.</p>
+  } @else {
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nome</th>
+          <th>Descrição</th>
+          <th>Preço</th>
+          <th>Qtd</th>
+          <th>Categoria</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (produto of produtos; track produto.id) {
+          <tr>
+            <td>{{ produto.id }}</td>
+            <td>{{ produto.nome }}</td>
+            <td>{{ produto.descricao }}</td>
+            <td>{{ produto.preco | number:'1.2-2' }}</td>
+            <td>{{ produto.quantidade }}</td>
+            <td>{{ produto.categoria }}</td>
+            <td class="acoes-tabela">
+              <a [routerLink]="['/produtos/editar', produto.id]" class="btn-editar">Editar</a>
+              <button type="button" class="btn-excluir" (click)="excluir(produto.id)">Excluir</button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+</section>

@@ -1,0 +1,41 @@
+<section class="card">
+  <h2>{{ editando ? 'Editar produto' : 'Novo produto' }}</h2>
+
+  @if (mensagem) {
+    <p class="mensagem">{{ mensagem }}</p>
+  }
+
+  <form (ngSubmit)="salvar()" class="formulario">
+    <label>
+      Nome
+      <input type="text" name="nome" [(ngModel)]="produtoForm.nome" required />
+    </label>
+
+    <label>
+      Descrição
+      <input type="text" name="descricao" [(ngModel)]="produtoForm.descricao" />
+    </label>
+
+    <label>
+      Preço
+      <input type="number" name="preco" [(ngModel)]="produtoForm.preco" step="0.01" min="0" />
+    </label>
+
+    <label>
+      Quantidade
+      <input type="number" name="quantidade" [(ngModel)]="produtoForm.quantidade" min="0" />
+    </label>
+
+    <label>
+      Categoria
+      <input type="text" name="categoria" [(ngModel)]="produtoForm.categoria" />
+    </label>
+
+    <div class="acoes">
+      <button type="submit" class="btn-salvar">
+        {{ editando ? 'Atualizar' : 'Salvar' }}
+      </button>
+      <a routerLink="/produtos" class="btn-voltar">Voltar</a>
+    </div>
+  </form>
+</section>

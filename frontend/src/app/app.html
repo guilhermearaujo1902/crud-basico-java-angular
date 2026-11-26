@@ -1,88 +1,14 @@
 <main class="container">
-  <h1>{{ titulo }}</h1>
-  <p class="subtitulo">Exemplo didático: Angular + Spring Boot + PostgreSQL</p>
+  <header class="topo">
+    <h1>{{ titulo }}</h1>
+    <p class="subtitulo">Exemplo didático: Angular + Spring Boot + PostgreSQL</p>
 
-  @if (mensagem) {
-    <p class="mensagem">{{ mensagem }}</p>
-  }
+    <nav class="menu">
+      <a routerLink="/produtos" routerLinkActive="ativo" [routerLinkActiveOptions]="{ exact: true }">Produtos</a>
+      <a routerLink="/produtos/novo" routerLinkActive="ativo">Novo produto</a>
+    </nav>
+  </header>
 
-  <!-- Formulário: Create e Update -->
-  <section class="card">
-    <h2>{{ editando ? 'Editar produto' : 'Novo produto' }}</h2>
-
-    <form (ngSubmit)="salvar()" class="formulario">
-      <label>
-        Nome
-        <input type="text" name="nome" [(ngModel)]="produtoForm.nome" required />
-      </label>
-
-      <label>
-        Descrição
-        <input type="text" name="descricao" [(ngModel)]="produtoForm.descricao" />
-      </label>
-
-      <label>
-        Preço
-        <input type="number" name="preco" [(ngModel)]="produtoForm.preco" step="0.01" min="0" />
-      </label>
-
-      <label>
-        Quantidade
-        <input type="number" name="quantidade" [(ngModel)]="produtoForm.quantidade" min="0" />
-      </label>
-
-      <label>
-        Categoria
-        <input type="text" name="categoria" [(ngModel)]="produtoForm.categoria" />
-      </label>
-
-      <div class="acoes">
-        <button type="submit" class="btn-salvar">
-          {{ editando ? 'Atualizar' : 'Salvar' }}
-        </button>
-        <button type="button" class="btn-limpar" (click)="limparFormulario()">
-          Limpar
-        </button>
-      </div>
-    </form>
-  </section>
-
-  <!-- Tabela: Read e Delete -->
-  <section class="card">
-    <h2>Lista de produtos</h2>
-
-    @if (produtos.length === 0) {
-      <p>Nenhum produto cadastrado ainda.</p>
-    } @else {
-      <table>
-        <thead>
-          <tr>
-            <th>ID</th>
-            <th>Nome</th>
-            <th>Descrição</th>
-            <th>Preço</th>
-            <th>Qtd</th>
-            <th>Categoria</th>
-            <th>Ações</th>
-          </tr>
-        </thead>
-        <tbody>
-          @for (produto of produtos; track produto.id) {
-            <tr>
-              <td>{{ produto.id }}</td>
-              <td>{{ produto.nome }}</td>
-              <td>{{ produto.descricao }}</td>
-              <td>{{ produto.preco | number:'1.2-2' }}</td>
-              <td>{{ produto.quantidade }}</td>
-              <td>{{ produto.categoria }}</td>
-              <td class="acoes-tabela">
-                <button type="button" class="btn-editar" (click)="editar(produto)">Editar</button>
-                <button type="button" class="btn-excluir" (click)="excluir(produto.id)">Excluir</button>
-              </td>
-            </tr>
-          }
-        </tbody>
-      </table>
-    }
-  </section>
+  <!-- Aqui o Angular coloca o componente da rota atual -->
+  <router-outlet />
 </main>

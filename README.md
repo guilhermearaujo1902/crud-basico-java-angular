@@ -41,9 +41,11 @@ crud-basico-java-angular/
 │       └── controller/      → Endpoints HTTP (/api/produtos)
 ├── frontend/                → App Angular
 │   └── src/app/
-│       ├── models/          → Interface Produto
+│       ├── interfaces/      → Interface Produto
 │       ├── services/        → Chamadas HTTP para a API
-│       └── app.*            → Tela (formulário + tabela)
+│       ├── components/      → Telas (lista e formulário)
+│       ├── app.routes.ts    → Rotas
+│       └── app.*            → Layout (menu + router-outlet)
 └── README.md
 ```
 
@@ -141,9 +143,11 @@ No Angular:
 
 | Peça         | Responsabilidade                         |
 |--------------|------------------------------------------|
-| `Produto`    | Formato dos dados                        |
+| `Produto` (interface) | Formato dos dados                 |
 | `ProdutoService` | Chama a API com `HttpClient`         |
-| `App`        | Formulário + tabela na tela              |
+| `ProdutoListaComponent` | Lista e exclui                  |
+| `ProdutoFormComponent`  | Cria e edita                    |
+| `app.routes.ts`  | Define as rotas da aplicação         |
 
 ---
 

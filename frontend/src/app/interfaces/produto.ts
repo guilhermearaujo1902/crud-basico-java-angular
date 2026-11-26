@@ -1,5 +1,5 @@
 /**
- * Modelo do Produto no frontend.
+ * Interface do Produto no frontend.
  * Os campos devem bater com o JSON que o Spring devolve.
  */
 export interface Produto {

@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { Produto } from '../models/produto';
+import { Produto } from '../interfaces/produto';
 
 /**
  * Service Angular: conversa com a API do Spring.
